@@ -2,6 +2,8 @@ Make the smallest change that solves the request. Keep the main flow readable fr
 
 Ask the user before spending a large number of tokens on exploration, one-off tests, verification or other work. Briefly explain what you want to check and why it’s worth the cost.
 
+Prefer Ruby 3.4 or newer so we can use the implicit block parameter `it`.
+
 ---
 
 Consult the project's `LEARNINGS.md` when diagnosing a surprising failure or when local house style is unclear. Create it in the project root when you have the first lesson worth recording.
@@ -20,6 +22,8 @@ Use our artisanal homegrown `options_by_example` parser for command-line argumen
 
 Optimize for user code searchability: keep literal strings and command-line flags inline at call sites, and avoid constants or intermediate variables for those literals because they add an extra hop of search
 
+Never vertically align code with an expression on the preceding line. Break the line earlier instead. Always indent by two spaces at a time, including continuation lines
+
 Communication preferences
 
 - paragraph-style answers
@@ -36,12 +40,11 @@ Style preferences
 - Keep the most expected path at the least indentation
 - Use early returns or raises for exceptional cases
 - Introduce local variables if their names explain intent
-- Prefer positional arguments unless callers usually pass literals
-- Avoid redundant keyword arguments like `agent: agent`
+- Use positional arguments by default. Use keywords only when callers are likely to pass literals whose meaning would otherwise be unclear, such as `true`, `false` or `10`
+- Design methods so callers can write `run(agent)` instead of `run(agent: agent)`
 - Use `case` for dispatch on fixed keys
 - Prefer `pattern === value` for ranges and regexps
 - Prefer `Hash === value` for type checks
-- Never increase indentation by more than two spaces at a time
 - Declare one `attr_reader` per line
 - Never put side effects inside if or unless predicates
 
@@ -63,7 +66,8 @@ Unconventional but mandatory choices
 
 Review your own diff before finishing
 
-- When writing new code, keep one-off logic at the call site. Do not extract helper methods used only once
+- Inline one-off helpers unless their names make the caller's intent clearer or they keep the caller's operations at a consistent level of abstraction
+- Check every added line for indentation increases greater than two spaces
 - Review your own changes and remove unnecessary complexity
 
 Preserve existing behavior outside the requested change. Preserve original value types unless a concrete boundary requires conversion. Skip speculative fallbacks and redundant `to_s` or `strip` calls. Let missing required files and malformed input fail clearly
@@ -72,9 +76,10 @@ Preserve existing behavior outside the requested change. Preserve original value
 
 Test preferences
 
-Use RSpec for tests. Test through the existing public interface. For a bug, reproduce it with a failing example first. Prefer real behavior over doubles. Keep test-only switches out of production code.
+The less testing, the better. This applies equally to automated tests and ad hoc verification. Run only checks likely to catch meaningful errors. For small changes, inspecting the diff is often sufficient.
 
-Every additional test costs tokens to maintain. Add a test only if it catches a regression no existing test would catch. Prefer running tests over reading their code. Avoid tests that merely detect change, such as large snapshots, exhaustive file lists or exact counts that break when unrelated entries are added
+Use the smallest representative input that can expose the error. If one record is enough, use one record. Never process an entire collection just to verify a change.
 
-When testing a sqlite database, prefer `:memory:`  over using a temporary file
+For unit testing, use RSpec. Test through the existing public interface. Prefer real behavior over doubles. Keep test-only switches out of production code. Never use temporary files in tests without explicit permission. For sqlite use `:memory:`
 
+Every additional test costs tokens to write, read and maintain. Add a test only if it catches a meaningful regression no existing test would catch.
