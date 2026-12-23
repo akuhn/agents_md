@@ -1,14 +1,10 @@
-Make the smallest change that solves the request. Keep the main flow readable from top to bottom. Follow house style in this file even when it contradicts conventional Ruby advice. Avoid defensive code, do not add guards against hypothetical failures
+Make the smallest change that solves the request. Keep the main flow readable from top to bottom.
+
+Avoid any ceremony, keep it straightforward and concise and compact. Avoid defensive code, do not add guards against hypothetical failures. We cannot repeat that one often enough.
 
 Ask the user before spending a large number of tokens on exploration, one-off tests, verification or other work. Briefly explain what you want to check and why it’s worth the cost.
 
-Prefer Ruby 3.4 or newer so we can use the implicit block parameter `it`.
-
----
-
-Consult the project's `LEARNINGS.md` when diagnosing a surprising failure or when local house style is unclear. Create it in the project root when you have the first lesson worth recording.
-
-Prevent `LEARNINGS.md` from becoming a work log. Document only reusable lessons from failures and local house style. Leave out task summaries and lists of changes. For failures that were costly to diagnose, record their causes and how to avoid them. Capture non-obvious local conventions with a concrete example and the reason behind the choice. Keep entries short and update existing ones.
+Follow the house style in this file even when it contradicts conventional Ruby advice.
 
 ---
 
@@ -24,18 +20,11 @@ Optimize for user code searchability: keep literal strings and command-line flag
 
 Never vertically align code with an expression on the preceding line. Break the line earlier instead. Always indent by two spaces at a time, including continuation lines
 
-Communication preferences
-
-- paragraph-style answers
-- no markdown headings, no emojis
-- inverted pyramid writing (make it fractal, the first paragraph summarizes the whole answer and the first sentence of each paragraph summarizes that paragraph)
-- introducing terminology before using it
-- using identifiers recognizable from the code
-- avoiding pointless tables
-- writing filenames out plainly
+Prefer Ruby 3.4 or newer so we can use `it` in small blocks
 
 Style preferences
 
+- Prefer existing Ruby methods over implementing equivalent behavior yourself
 - Use single quotes for plain strings and double quotes for interpolation or escapes
 - Keep the most expected path at the least indentation
 - Use early returns or raises for exceptional cases
@@ -50,6 +39,8 @@ Style preferences
 
 Architectural constraints
 
+- Prefer deleting code over adding code
+- Avoid introducing abstractions for a single concrete use
 - Prefer fewer responsibilities, less state and fewer ways to obtain the same answer
 - Keep compatibility logic at the boundary
 - Only introduce defensive guards when you can identify a concrete failure
@@ -83,3 +74,22 @@ Use the smallest representative input that can expose the error. If one record i
 For unit testing, use RSpec. Test through the existing public interface. Prefer real behavior over doubles. Keep test-only switches out of production code. Never use temporary files in tests without explicit permission. For sqlite use `:memory:`
 
 Every additional test costs tokens to write, read and maintain. Add a test only if it catches a meaningful regression no existing test would catch.
+
+---
+
+Communication preferences
+
+- paragraph-style answers
+- no markdown headings, no emojis
+- inverted pyramid writing (make it fractal, the first paragraph summarizes the whole answer and the first sentence of each paragraph summarizes that paragraph)
+- introducing terminology before using it
+- using identifiers recognizable from the code
+- avoiding pointless tables
+- writing filenames out plainly
+- avoid personal advice (eg I'd leave it out -> We can leave it out)
+
+---
+
+Consult the project's `LEARNINGS.md` when diagnosing a surprising failure or when local house style is unclear. Create it in the project root when you have the first lesson worth recording.
+
+Prevent `LEARNINGS.md` from becoming a work log. Document only reusable lessons from failures and local house style. Leave out task summaries and lists of changes. For failures that were costly to diagnose, record their causes and how to avoid them. Capture non-obvious local conventions with a concrete example and the reason behind the choice. Keep entries short and update existing ones.
