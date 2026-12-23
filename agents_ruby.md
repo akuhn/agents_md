@@ -33,7 +33,7 @@ Style preferences
 - Design methods so callers can write `run(agent)` instead of `run(agent: agent)`
 - Use `case` for dispatch on fixed keys
 - Prefer `pattern === value` for ranges and regexps
-- Prefer `Hash === value` for type checks
+- Prefer `Example === value` for type checks
 - Declare one `attr_reader` per line
 - Never put side effects inside if or unless predicates
 
